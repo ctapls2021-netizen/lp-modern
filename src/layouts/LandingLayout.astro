@@ -50,6 +50,30 @@ const {
     <link rel="stylesheet" href={href} media="all" />
   ))}
   {headStyles && <Fragment set:html={headStyles} />}
+  <style is:inline>
+    .swiper-pagination,
+    .swiper-horizontal > .swiper-pagination-bullets,
+    .swiper-pagination-bullets.swiper-pagination-horizontal,
+    .elementor-widget-n-carousel .swiper-pagination-bullets,
+    .ekit-wid-con .elementskit-testimonial-slider .swiper-pagination {
+      left: 0 !important;
+      right: 0 !important;
+      inset-inline-start: 0 !important;
+      inset-inline-end: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      transform: none !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
+    .swiper-pagination .swiper-pagination-bullet {
+      flex-shrink: 0 !important;
+    }
+  </style>
   {headJs && <Fragment set:html={headJs} />}
 </head>
 <body class={bodyClass}>

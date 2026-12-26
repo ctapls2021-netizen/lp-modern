@@ -1,0 +1,74 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  bodyClass?: string;
+  isLanding?: boolean;
+  css?: string[];
+  fontCss?: string[];
+  headStyles?: string;
+  headJs?: string;
+}
+
+const {
+  title,
+  bodyClass = '',
+  isLanding = true,
+  css = [],
+  fontCss = [],
+  headStyles = '',
+  headJs = '',
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href={SITE.favicon32} sizes="32x32" />
+  <link rel="icon" href={SITE.favicon192} sizes="192x192" />
+  <link rel="apple-touch-icon" href={SITE.appleTouchIcon} />
+  <meta name="msapplication-TileImage" content={SITE.tileImage} />
+
+  <!-- Google Tag Manager -->
+  <script is:inline define:vars={{ gtmId: SITE.gtmId }}>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer',gtmId);
+  </script>
+  <!-- End Google Tag Manager -->
+
+  {fontCss.map((href) => (
+    <link rel="stylesheet" href={href} media="all" />
+  ))}
+  {css.map((href) => (
+    <link rel="stylesheet" href={href} media="all" />
+  ))}
+  {headStyles && <Fragment set:html={headStyles} />}
+  {headJs && <Fragment set:html={headJs} />}
+</head>
+<body class={bodyClass}>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe
+      src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`}
+      height="0"
+      width="0"
+      style="display:none;visibility:hidden"
+    ></iframe>
+  </noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <slot />
+
+  {isLanding && (
+    <script is:inline async type="text/javascript" src={SITE.leadFormsScript}></script>
+  )}
+  <script is:inline type="text/javascript" src={SITE.callrailScript}></script>
+</body>
+</html>

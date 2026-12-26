@@ -1,0 +1,18 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import pages from '../../data/pages.json';
+import bodyHtml from '../../templates/roof-replacement-san-jose.html?raw';
+
+const meta = pages['roof-replacement-san-jose'];
+---
+<LandingLayout
+  title={meta.title}
+  bodyClass={meta.bodyClass}
+  isLanding={meta.isLanding}
+  css={meta.css}
+  fontCss={meta.fontCss}
+  headStyles={meta.headStyles}
+  headJs={meta.headJs}
+>
+  <Fragment set:html={bodyHtml} />
+</LandingLayout>
